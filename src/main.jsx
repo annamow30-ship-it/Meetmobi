@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Heart, Sparkles, Copy, CalendarHeart, MapPin, PartyPopper, Check, MessageCircle } from "lucide-react";
+import { Heart, Sparkles, Copy, MapPin, PartyPopper, Check, MessageCircle } from "lucide-react";
 import "./index.css";
 
 const DEFAULT_PHONE = "99371229398";
@@ -59,7 +59,7 @@ function App() {
     const found = decodeInvite(encodedParam);
     if (found) {
       setActive(found);
-      setAnswer((prev) => ({ ...prev, place: found.place || "" }));
+      setAnswer((prev) => ({ ...prev, place: found.p || "" }));
     }
   }, [encodedParam]);
 
@@ -113,11 +113,6 @@ function App() {
   }
 
   if (encodedParam && active) {
-    const displayName = active.n;
-    const displayQuestion = active.q;
-    const displayImage = active.i;
-    const displayPlace = active.p;
-
     return (
       <main className="min-h-screen flex items-center justify-center p-4">
         <section className="relative w-full max-w-xl rounded-[2rem] border border-white/80 bg-white/80 p-7 sm:p-10 text-center shadow-[0_25px_80px_-25px_#d99ab8] backdrop-blur-xl">
@@ -130,13 +125,13 @@ function App() {
               </div>
               <p className="mb-2 text-sm font-bold uppercase tracking-[.25em] text-pink-400">У тебя есть послание</p>
               <h1 className="mb-3 text-3xl font-black leading-tight sm:text-4xl">
-                {displayName ? `${displayName}, ` : ""}
-                {displayQuestion}
+                {active.n ? `${active.n}, ` : ""}
+                {active.q}
               </h1>
               <p className="mb-5 text-pink-500">Я приготовил(а) кое-что особенное для тебя 🥰</p>
-              {displayImage && (
+              {active.i && (
                 <img
-                  src={displayImage}
+                  src={active.i}
                   alt="Милая гифка"
                   className="mx-auto mb-5 max-h-52 w-auto max-w-full rounded-2xl object-cover shadow-md"
                   onError={(e) => (e.currentTarget.style.display = "none")}
@@ -144,7 +139,7 @@ function App() {
               )}
               <div className="mb-7 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-2 text-sm text-rose-700">
                 <MapPin size={16} />
-                {displayPlace}
+                {active.p}
               </div>
               <div className="relative min-h-24">
                 <button
@@ -171,8 +166,8 @@ function App() {
               <h2 className="mb-2 text-3xl font-black">Ура! Это свидание!</h2>
               <p className="mb-6 text-rose-500">Выбери удобное время и отправь ответ в WhatsApp.</p>
               <form onSubmit={saveAnswer} className="space-y-4 text-left">
-                <label className="block text-sm font-semibold">
-                  Дата
+                <div className="block text-sm font-semibold">
+                  <span>Дата</span>
                   <input
                     required
                     type="date"
@@ -180,9 +175,9 @@ function App() {
                     onChange={(e) => setAnswer({ ...answer, date: e.target.value })}
                     className="mt-1 w-full rounded-xl border border-rose-100 bg-white p-3 outline-none focus:ring-2 focus:ring-pink-300"
                   />
-                </label>
-                <label className="block text-sm font-semibold">
-                  Время
+                </div>
+                <div className="block text-sm font-semibold">
+                  <span>Время</span>
                   <input
                     required
                     type="time"
@@ -190,9 +185,9 @@ function App() {
                     onChange={(e) => setAnswer({ ...answer, time: e.target.value })}
                     className="mt-1 w-full rounded-xl border border-rose-100 bg-white p-3 outline-none focus:ring-2 focus:ring-pink-300"
                   />
-                </label>
-                <label className="block text-sm font-semibold">
-                  Место встречи
+                </div>
+                <div className="block text-sm font-semibold">
+                  <span>Место встречи</span>
                   <input
                     required
                     value={answer.place}
@@ -200,7 +195,7 @@ function App() {
                     placeholder="Например, кафе у парка"
                     className="mt-1 w-full rounded-xl border border-rose-100 bg-white p-3 outline-none focus:ring-2 focus:ring-pink-300"
                   />
-                </label>
+                </div>
                 <button className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 p-3.5 font-bold text-white shadow-lg">
                   <MessageCircle size={18} /> Отправить ответ в WhatsApp
                 </button>
@@ -211,7 +206,7 @@ function App() {
               <PartyPopper size={54} className="mx-auto mb-4 text-pink-500" />
               <h2 className="text-3xl font-black">Почти готово!</h2>
               <p className="mt-3 text-rose-500">
-                До встречи {answer.date} в {answer.time} — {answer.place || displayPlace} 💕
+                До встречи {answer.date} в {answer.time} — {answer.place || active.p} 💕
               </p>
               <a
                 href={getWhatsAppUrl()}
@@ -233,3 +228,8 @@ function App() {
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-pink-500 to-rose-400 text-white shadow-lg shadow-pink-200 rotate-3">
             <Heart fill="currentColor" size={30} />
           </div>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[.3em] text-pink-400">
+            Маленький шаг к большой истории
+          </p>
+          <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
+            Пригласи на <span className="text-pink-500">свидание</span>
