@@ -233,3 +233,5 @@ function App() {
           </p>
           <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
             Пригласи на <span className="text-pink-500">свидание</span>
+Пригласи на <span className="text-pink-500">свидание</span>
+            
