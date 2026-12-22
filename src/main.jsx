@@ -6,9 +6,9 @@ import "./index.css";
 const DEFAULT_PHONE = "99371229398";
 
 const GIFS = [
-  { label: "Милые котики", url: "https://giphy.com" },
-  { label: "Обнимающиеся мишки", url: "https://giphy.com" },
-  { label: "Сердечки", url: "https://giphy.com" }
+  { label: "Милые котики", url: "https://media.giphy.com/media/MDJ9IbxxvDU1Q/giphy.gif" },
+  { label: "Обнимающиеся мишки", url: "https://media.giphy.com/media/3o6wrrnQy9XhW3p6dG/giphy.gif" },
+  { label: "Сердечки", url: "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" }
 ];
 
 function encodeInvite(data) {
@@ -94,7 +94,7 @@ function App() {
     const finalPlace = answer.place || active?.p || "Не указано";
     const senderName = active?.n ? ` от ${active.n}` : "";
     const text = `Привет! Я согласна(ен) на свидание${senderName} 💖\n📅 Дата: ${answer.date}\n⏰ Время: ${answer.time}\n📍 Место: ${finalPlace}`;
-    return `https://wa.me{phone}?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
   }
 
   function saveAnswer(e) {
@@ -233,5 +233,114 @@ function App() {
           </p>
           <h1 className="text-4xl font-black tracking-tight sm:text-5xl">
             Пригласи на <span className="text-pink-500">свидание</span>
-Пригласи на <span className="text-pink-500">свидание</span>
-            
+          </h1>
+          <p className="mx-auto mt-3 max-w-lg text-rose-400">
+            Создай милое интерактивное приглашение. Пусть ответ «Да» будет самым лёгким решением 💌
+          </p>
+        </header>
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
+          <form
+            onSubmit={createInvite}
+            className="rounded-[2rem] border border-white bg-white/80 p-6 shadow-xl shadow-rose-100/70 backdrop-blur sm:p-8"
+          >
+            <h2 className="mb-6 flex items-center gap-2 text-xl font-extrabold">
+              <Sparkles className="text-pink-500" /> Настрой приглашение
+            </h2>
+            <div className="mb-4 block text-sm font-bold">
+              <span>Имя получателя</span>
+              <input
+                required
+                value={invite.name}
+                onChange={(e) => setInvite({ ...invite, name: e.target.value })}
+                placeholder="Например, Соня"
+                className="mt-2 w-full rounded-xl border border-rose-100 bg-rose-50/40 p-3.5 outline-none focus:ring-2 focus:ring-pink-300"
+              />
+            </div>
+            <div className="mb-4 block text-sm font-bold">
+              <span>Твой вопрос</span>
+              <textarea
+                required
+                rows="3"
+                value={invite.question}
+                onChange={(e) => setInvite({ ...invite, question: e.target.value })}
+                className="mt-2 w-full resize-none rounded-xl border border-rose-100 bg-rose-50/40 p-3.5 outline-none focus:ring-2 focus:ring-pink-300"
+              />
+            </div>
+            <div className="mb-4 block text-sm font-bold">
+              <span>Гифка / картинка</span>
+              <select
+                value={invite.image}
+                onChange={(e) => setInvite({ ...invite, image: e.target.value })}
+                className="mt-2 w-full rounded-xl border border-rose-100 bg-rose-50/40 p-3.5 outline-none focus:ring-2 focus:ring-pink-300"
+              >
+                {GIFS.map((g) => (
+                  <option key={g.url} value={g.url}>
+                    {g.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mb-4 block text-sm font-bold">
+              <span>Предлагаемое место</span>
+              <input
+                required
+                value={invite.place}
+                onChange={(e) => setInvite({ ...invite, place: e.target.value })}
+                placeholder="Кофейня, парк, кино..."
+                className="mt-2 w-full rounded-xl border border-rose-100 bg-rose-50/40 p-3.5 outline-none focus:ring-2 focus:ring-pink-300"
+              />
+            </div>
+            <div className="mb-6 block text-sm font-bold">
+              <span>Твой номер WhatsApp</span>
+              <input
+                required
+                value={invite.phone}
+                onChange={(e) => setInvite({ ...invite, phone: e.target.value })}
+                placeholder="+99371229398"
+                className="mt-2 w-full rounded-xl border border-rose-100 bg-rose-50/40 p-3.5 outline-none focus:ring-2 focus:ring-pink-300"
+              />
+            </div>
+            <button
+              type="submit"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 p-4 font-extrabold text-white shadow-lg shadow-pink-200 transition hover:-translate-y-0.5 hover:shadow-xl"
+            >
+              <Heart size={18} fill="currentColor" /> Создать приглашение
+            </button>
+            {createdUrl && (
+              <div className="mt-5 rounded-2xl border border-pink-100 bg-pink-50 p-4">
+                <p className="mb-2 text-sm font-bold text-pink-700">Твоя уникальная ссылка готова 💌</p>
+                <div className="break-all text-sm text-rose-500">{createdUrl}</div>
+                <button
+                  type="button"
+                  onClick={copyLink}
+                  className="mt-3 flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-pink-600 shadow-sm"
+                >
+                  {copyDone ? <Check size={16} /> : <Copy size={16} />} {copyDone ? "Скопировано!" : "Скопировать ссылку"}
+                </button>
+              </div>
+            )}
+          </form>
+          <aside className="flex flex-col justify-center rounded-[2rem] border border-white/80 bg-gradient-to-br from-rose-100/80 via-white/80 to-purple-100/80 p-6 text-center shadow-xl shadow-rose-100/50 sm:p-8">
+            <div className="floaty mx-auto mb-5 text-7xl">💌</div>
+            <h3 className="text-2xl font-black">Всё начинается с вопроса</h3>
+            <p className="mx-auto mt-3 max-w-sm leading-relaxed text-rose-400">
+              Персональное приглашение, немного магии и кнопка «Нет», которая никак не хочет нажиматься.
+            </p>
+            <div className="mx-auto mt-8 flex items-center gap-3 rounded-2xl bg-white/80 px-5 py-4 text-left shadow-sm">
+              <div className="rounded-xl bg-pink-100 p-3 text-pink-500">
+                <Heart fill="currentColor" />
+              </div>
+              <div>
+                <p className="font-bold">Сделано с любовью</p>
+                <p className="text-xs text-rose-400">Каждая ссылка — маленькая история</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <footer className="mt-8 text-center text-xs text-rose-300">С любовью и капелькой романтики ✨</footer>
+      </div>
+    </main>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<App />);
